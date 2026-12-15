@@ -20,3 +20,5 @@ _insttest/
 _poll_token.sh
 .ghlogin.txt
 _market-submit.log
+# 视频生产线脚本（含 17MB 字体），与本插件无关，不随仓库发布
+lemo_pilot/
