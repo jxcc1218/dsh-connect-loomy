@@ -1,8 +1,8 @@
 {
   "name": "dsh-connect-loomy",
   "displayName": "DSH Connect Loomy",
-  "description": "把本机登录的讯飞 Loomy 模型接入 DeepSeek Harness：复用桌面端登录态，提供模型目录、对话与积分查看。",
-  "version": "0.1.0",
+  "description": "把本机登录的讯飞 Loomy 模型接入 DeepSeek Harness：自动复用桌面端登录态，提供模型目录、对话、积分看板与模型连通性探测。",
+  "version": "0.2.1",
   "author": "txp2026txp",
   "license": "MIT",
   "repository": {
@@ -30,6 +30,7 @@
     ".": {
       "default": "./lib/index.js"
     },
+    "./client": "./lib/client.js",
     "./cordis.patch.yml": "./cordis.patch.yml",
     "./package.json": "./package.json"
   },
@@ -42,6 +43,14 @@
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-locale"
+      ],
+      "platform": "web"
     }
   },
   "peerDependencies": {
